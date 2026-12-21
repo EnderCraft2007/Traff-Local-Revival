@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Tuning műhely – Traff</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#3b2a12; font-family: Arial, Helvetica, sans-serif; }
+  #szinpad { position:absolute; left:0; top:0; width:980px; height:560px; transform-origin:0 0;
+             background:url(muhely_hatter.png) no-repeat; user-select:none; color:#4a2c00; overflow:hidden; }
+  /* --- akasztós kerek gombok (mint az átalakító műhelyben) --- */
+  #gombsor { position:absolute; left:60px; right:190px; top:0; display:flex; justify-content:center; gap:5px; }
+  .akaszto { position:relative; width:58px; height:70px; cursor:pointer; flex:none; }
+  .akaszto::before { content:""; position:absolute; left:28px; top:-4px; width:3px; height:18px; background:#8a6a3a; }
+  .akaszto .kor { position:absolute; left:0; top:13px; width:58px; height:46px; border-radius:50%;
+       background:radial-gradient(ellipse at 50% 30%, #ffe08a 0%, #f8b21c 45%, #c97a00 100%);
+       border:3px solid #9a9a9a; box-shadow:0 0 0 2px #e8e8e8 inset, 0 3px 4px #0006;
+       display:flex; align-items:center; justify-content:center; transition:transform .15s; }
+  .akaszto img { max-width:36px; max-height:26px; filter:brightness(0); }
+  .akaszto.dekor .kor { background:radial-gradient(ellipse at 50% 30%, #c9f3ff 0%, #4fc3dc 45%, #1f7d95 100%); }
+  .akaszto .jel { font:bold 24px Arial; color:#000; }
+  .valaszto { width:3px; height:52px; margin-top:12px; background:#8a6a3a55; border-radius:2px; flex:none; }
+  .akaszto .felirat { position:absolute; top:62px; left:-10px; right:-10px; text-align:center; font:bold 12px Arial;
+       color:#fff; text-shadow:0 1px 2px #000, 0 0 3px #000; opacity:0; transition:opacity .15s; }
+  .akaszto:hover .kor { transform:rotate(-5deg) scale(1.05); }
+  .akaszto:hover .felirat, .akaszto.aktiv .felirat { opacity:1; }
+  .akaszto.aktiv .kor { border-color:#d9342b; box-shadow:0 0 0 2px #fff inset, 0 0 10px #ff4; }
+  /* --- tábla --- */
+  #tabla { position:absolute; left:324px; top:128px; width:344px; height:220px; display:flex; flex-direction:column; }
+  #tablaCim { font:bold 15px "Comic Sans MS", Arial; text-align:center; padding:2px 0 2px; color:#7a4b00; }
+  #elemek { flex:1; overflow-y:auto; display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; padding:2px 8px 6px; align-content:start; }
+  #elemek::-webkit-scrollbar { width:8px } #elemek::-webkit-scrollbar-thumb { background:#d2b46a; border-radius:4px }
+  .elem { position:relative; height:47px; border-radius:8px; background:#fffdf3; border:2px solid #e6d396;
+          display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; }
+  .elem:hover { border-color:#f39a1e; background:#fff; }
+  .elem img { max-width:44px; max-height:36px; }
+  .elem .sz { position:absolute; left:4px; top:1px; font-size:10px; color:#b0903a; }
+  .elem .nev { position:absolute; bottom:1px; left:2px; right:2px; font-size:9px; text-align:center;
+               white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .elem.sajat { border-color:#8fd3cf; background:#f0fffd; }
+  .elem .torol { position:absolute; right:1px; top:0; width:16px; height:16px; border-radius:50%; background:#d9342b;
+                 color:#fff; font:bold 11px/16px Arial; text-align:center; display:none; z-index:2; }
+  .elem.sajat:hover .torol { display:block; }
+  .elem.felveve { border-color:#d9342b; box-shadow:0 0 0 2px #ffb3ab; }
+  .elem.nincs { font:bold 12px Arial; color:#b08a2a; }
+  #szinek { display:none; flex-wrap:wrap; gap:2px; justify-content:center; padding:3px 4px 5px; border-top:2px dashed #e2c98a; }
+  .szin { width:13px; height:13px; border-radius:50%; cursor:pointer; border:1px solid #fff; box-shadow:0 0 0 1px #a68b4a; }
+  .szin.aktiv { box-shadow:0 0 0 2px #d9342b; transform:scale(1.25); }
+  /* --- szaki + szövegbuborék --- */
+  /* a játékos Traffja a jobb oldalon, a piros szekrény előtt (ugyanaz a rajz, mint a garázsban) */
+  #traffNezo { position:absolute; left:585px; top:272px; width:506px; height:368px; pointer-events:none; }
+  #traffNezo ruffle-player, #traffNezo ruffle-object { width:100%; height:100%; display:block; }
+  #szaki { position:absolute; left:-4px; top:296px; width:337px; height:248px; cursor:pointer; }
+  #buborek { position:absolute; left:18px; top:206px; width:290px; min-height:40px; padding:9px 13px;
+             background:#fff; border:3px solid #2a9d97; border-radius:16px; font:bold 14px "Comic Sans MS", Arial;
+             color:#14524f; box-shadow:0 3px 6px #0005; opacity:0; transition:opacity .25s; pointer-events:none; }
+  #buborek::after { content:""; position:absolute; left:205px; bottom:-15px; border:12px solid transparent;
+             border-top-color:#2a9d97; border-bottom:0; }
+  #buborek.lat { opacity:1; }
+  /* --- kész (pipa) gomb --- */
+  #kesz { position:absolute; left:518px; top:352px; width:58px; height:58px; border-radius:50%; cursor:pointer;
+          background:radial-gradient(circle at 50% 35%, #fff6a8, #f1c40f 60%, #b48a00); border:3px solid #9a9a9a;
+          box-shadow:0 0 0 2px #eee inset, 0 3px 5px #0007; display:flex; align-items:center; justify-content:center;
+          font:bold 34px Arial; color:#2e8b1e; text-shadow:0 2px 0 #145c0a; }
+  #kesz:hover { transform:scale(1.08); }
+  #keszFelirat { position:absolute; left:470px; top:412px; width:154px; text-align:center; font:bold 12px Arial; color:#fff;
+                 text-shadow:0 1px 2px #000, 0 0 3px #000; }
+  /* --- vissza nyíl (mint az átalakító műhelyben) --- */
+  #vissza { position:absolute; left:22px; top:486px; width:72px; height:72px; cursor:pointer; z-index:5;
+            background:url(vissza.png) center/contain no-repeat; transition:transform .15s; }
+  #vissza:hover { transform:scale(1.1) rotate(-8deg); }
+  /* --- Traff választó --- */
+  #traffTabla { position:absolute; right:10px; top:8px; background:#fff8dc; border:2px solid #b8913c; border-radius:8px;
+                padding:3px 6px; font:bold 11px Arial; box-shadow:0 2px 3px #0005; }
+  #traffTabla select { font-size:11px; max-width:150px; }
+  #traffTorol { cursor:pointer; margin-left:4px; font-size:13px; border:1px solid #b8913c; border-radius:5px;
+                background:#fff; padding:0 4px; }
+  #traffTorol:hover { background:#ffd6c8; }
+  #hang { position:absolute; left:10px; top:8px; cursor:pointer; font-size:20px; background:#fff8dc; border:2px solid #b8913c;
+          border-radius:8px; padding:0 6px; box-shadow:0 2px 3px #0005; }
+  /* --- jobb oldali munkalap (saját kozmetikum) --- */
+  #lap { position:absolute; left:684px; top:92px; width:288px; height:458px; background:#fffbea; border:3px solid #b8913c;
+         border-radius:12px; box-shadow:0 6px 16px #0008; padding:10px 12px; overflow-y:auto; display:none; font-size:13px; }
+  #lap.lat { display:block; }
+  #lap h3 { margin:0 0 6px; font-size:15px; color:#7a4b00; }
+  #lap .bezar { position:absolute; right:8px; top:4px; cursor:pointer; font:bold 18px Arial; color:#a0522d; }
+  #lap label { display:block; font-weight:bold; margin:6px 0 2px; font-size:12px; }
+  #lap input[type=text], #lap select { width:100%; padding:4px; border-radius:6px; border:2px solid #e2c25a; font-size:13px; }
+  #lap input[type=range] { width:100%; margin:0; }
+  #lap input[type=file] { width:100%; font-size:11px; }
+  .btn { cursor:pointer; border:none; border-radius:9px; padding:6px 12px; font-weight:bold; font-size:13px;
+         background:linear-gradient(#ffcf5a,#f39a1e); color:#4a2c00; box-shadow:0 2px 0 #b06a00; }
+  .btn.zold { background:linear-gradient(#9be15d,#3fae2a); color:#0d3a05; box-shadow:0 2px 0 #23700f; }
+  .btn.piros { background:linear-gradient(#ff8a7a,#d9342b); color:#fff; box-shadow:0 2px 0 #8e1a13; }
+  .btn:active { transform:translateY(2px); box-shadow:none; }
+  .sor { display:flex; gap:8px; margin-top:8px; } .sor > * { flex:1; }
+  .tipp { font-size:11px; color:#8a6d1c; margin-top:5px; line-height:1.3; }
+  #elonezet { width:100%; height:150px; border-radius:8px; border:2px dashed #e2c25a;
+              background:repeating-conic-gradient(#f6edc6 0 25%, #fffbe6 0 50%) 50% / 16px 16px; }
+  .rejtett { display:none !important; }
+  #uzenet { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); background:#14524f; color:#fff;
+            padding:7px 14px; border-radius:10px; font-size:13px; opacity:0; transition:opacity .3s; pointer-events:none; }
+  #uzenet.lat { opacity:.95; }
+</style>
+</head>
+<body>
+<div id="szinpad">
+  <div id="gombsor"></div>
+  <div id="hang" title="Hang be/ki">🔊</div>
+  <div id="traffTabla">Traff: <select id="traffValaszto"></select><span id="traffTorol" title="A kiválasztott Traff törlése">🗑</span></div>
+
+  <div id="tabla">
+    <div id="tablaCim"></div>
+    <div id="elemek"></div>
+    <div id="szinek"></div>
+  </div>
+
+  <div id="buborek"></div>
+  <img id="szaki" src="szaki/szaki_1.png" alt="Szaki" title="Kattints rám!">
+  <div id="traffNezo"></div>
+
+  <div id="vissza" title="Vissza a térképre"></div>
+  <div id="kesz" title="Kész – irány a garázs!">✔</div>
+  <div id="keszFelirat">Kész – irány a garázs!</div>
+
+  <div id="lap">
+    <span class="bezar" id="lapBezar">✖</span>
+    <div id="feltoltoResz">
+      <h3>➕ Saját kép</h3>
+      <label>Hova kerüljön?</label>
+      <select id="ujHely">
+        <option value="hair">Tető (sapka, sziréna…)</option>
+        <option value="face">Arc (bajusz, maszk…)</option>
+        <option value="eye">Szem (szemüveg…)</option>
+        <option value="bottom">Alja (kipufogó…)</option>
+        <option value="logo">Jel (a Traff oldalán)</option>
+        <option value="wallpaper">Garázs: tapéta</option>
+        <option value="carpet">Garázs: szőnyeg</option>
+        <option value="bracket">Garázs: polc</option>
+        <option value="poster">Garázs: plakát</option>
+        <option value="lamp">Garázs: csillár</option>
+        <option value="ceiling">Garázs: dísztárgy</option>
+      </select>
+      <label>Neve</label>
+      <input type="text" id="ujNev" placeholder="pl. Korona" maxlength="40">
+      <label>Kép: PNG, JPG vagy GIF (az animált GIF mozogni fog)</label>
+      <input type="file" id="ujKep" accept="image/png,image/jpeg,image/gif">
+      <div class="sor"><button class="btn" id="feltolt">Feltöltés</button></div>
+      <div class="tipp">A kép oda és akkorára kerül, ahol az adott hely 1-es beépített eleme van
+        (a tapéta és a szőnyeg kitölti a helyét).
+        A táblán dupla kattintással (vagy jobb klikkel) állíthatod be utána.</div>
+    </div>
+    <div id="szerkeszto" class="rejtett">
+      <h3>✏️ <span id="szNev"></span></h3>
+      <canvas id="elonezet" width="264" height="150"></canvas>
+      <div class="tipp">Halványan: a beépített 1-es elem helye.</div>
+      <label>Név</label><input type="text" id="szNevMezo" maxlength="40">
+      <label>Vízszintes: <span id="vx"></span></label><input type="range" id="sx" min="-150" max="150" step="1">
+      <label>Függőleges: <span id="vy"></span></label><input type="range" id="sy" min="-150" max="150" step="1">
+      <label>Méret: <span id="vs"></span></label><input type="range" id="ss" min="0.1" max="4" step="0.05">
+      <label>Forgatás: <span id="vr"></span></label><input type="range" id="sr" min="-180" max="180" step="1">
+      <label><input type="checkbox" id="sf"> Tükrözés</label>
+      <div class="sor">
+        <button class="btn zold" id="szMent">Mentés</button>
+        <button class="btn piros" id="szTorol">Törlés</button>
+      </div>
+      <div class="sor"><button class="btn" id="ujFeltoltes">➕ Új feltöltése</button></div>
+    </div>
+  </div>
+  <div id="uzenet"></div>
+</div>
+<script src="../_ruffle/ruffle.js"></script>
+<script>
+const TRAFF_HELYEK = {hair:"Tető", face:"Arc", eye:"Szem", bottom:"Alja", logo:"Jel"};
+const DEKOR_HELYEK = {wallpaper:"Tapéta", carpet:"Szőnyeg", bracket:"Polc", poster:"Plakát", lamp:"Csillár", ceiling:"Dísztárgy"};
+const HELYEK = Object.assign({}, TRAFF_HELYEK, DEKOR_HELYEK);
+const CIMEK = {hair:"Mit tegyünk a tetejére?", face:"Mi kerüljön az arcára?", eye:"Mi legyen a szemén?", bottom:"Mi kerüljön az aljára?", logo:"Milyen jel legyen az oldalán?",
+  wallpaper:"Milyen tapéta legyen a garázsban?", carpet:"Milyen szőnyeg legyen?", bracket:"Milyen polc legyen?",
+  poster:"Melyik plakát kerüljön a falra?", lamp:"Milyen csillár lógjon?", ceiling:"Milyen dísz lógjon a plafonról?"};
+const DEKOR = h => h in DEKOR_HELYEK;
+const KITOLT = h => h === "wallpaper" || h === "carpet";
+const beepitettKep = (h, i) => (DEKOR(h) ? "dekor/" : "extrak/") + h + "_" + i + ".png";
+const sajatKep = c => `/custom_kozmetikumok/${c.slot}/${c.id}.${c.gif ? "gif" : "png"}?v=${c.v}`;
+let allapot = null, aktivHely = "hair", szerkesztett = null;
+const $ = id => document.getElementById(id);
+
+// ---- méretezés: a 980x560-as jelenet kitölti az ablakot ----
+function meretez() {
+  const k = Math.min(innerWidth / 980, innerHeight / 560);
+  const sp = $("szinpad");
+  sp.style.transform = `scale(${k})`;
+  sp.style.left = (innerWidth - 980 * k) / 2 + "px"; sp.style.top = (innerHeight - 560 * k) / 2 + "px";
+}
+addEventListener("resize", meretez); meretez();
+
+// ---- hangok és a beszélő szaki ----
+const HANG = "/swf/hu/sound/";
+let nemitva = localStorage.getItem("tuningNemitva") === "1", varakozo = null, aktualis = null, szajTimer = null;
+const kockak = []; for (let i = 1; i <= 32; i++) { const im = new Image(); im.src = `szaki/szaki_${i}.png`; kockak.push(im); }
+function hangHatas(nev) { if (nemitva) return; const a = new Audio(HANG + nev + ".mp3"); a.volume = .7; a.play().catch(() => {}); }
+function buborek(szoveg, ms) {
+  const b = $("buborek"); b.textContent = szoveg; b.classList.add("lat");
+  clearTimeout(buborek.t); buborek.t = setTimeout(() => b.classList.remove("lat"), ms || 4000);
+}
+function szajAll() { clearInterval(szajTimer); szajTimer = null; $("szaki").src = kockak[0].src; }
+function szajMozog() {
+  if (szajTimer) return; let k = 4;
+  szajTimer = setInterval(() => { k = k >= 30 ? 4 : k + 1; $("szaki").src = kockak[k].src; }, 1000 / 24);
+}
+// A Traff Tuning Traffkövet-hely, itt minden ingyen van: a köszöntő vége
+// („A munka tíz traffintba fog kerülni.”, 7,4 mp-től) nem hangzik el.
+const HANG_VEGE = { szaki_narrator_start: 7.1 };
+// beszéd: a szaki eredeti hangja + felirat a buborékban
+function mond(hangfajl, szoveg, kesz) {
+  if (szoveg) buborek(szoveg, 4500);
+  if (aktualis) { aktualis.pause(); aktualis = null; }
+  szajAll();
+  if (nemitva || !hangfajl) { if (kesz) setTimeout(kesz, 1200); return; }
+  const a = new Audio(HANG + hangfajl + ".mp3"); aktualis = a;
+  let vege = false;
+  const befejez = () => { if (vege) return; vege = true; clearInterval(a.figyelo);
+    if (aktualis === a) { aktualis = null; szajAll(); } if (kesz) kesz(); };
+  a.onplay = () => { szajMozog();
+    // a hangfájl egy részét nem kérjük (pl. a régi műhely „tíz traffintba fog kerülni” mondatát)
+    if (HANG_VEGE[hangfajl] && !a.figyelo) a.figyelo = setInterval(() => {
+      if (aktualis !== a) { clearInterval(a.figyelo); return; }   // közben másik mondat jött
+      if (a.currentTime >= HANG_VEGE[hangfajl]) { a.pause(); befejez(); } }, 40); };
+  a.onended = a.onerror = befejez;
+  a.play().catch(() => { varakozo = () => mond(hangfajl, null, kesz); });
+}
+// ha a böngésző nem engedte az automatikus hangot, az első kattintásnál elindul
+addEventListener("pointerdown", () => { if (varakozo) { const v = varakozo; varakozo = null; v(); } }, true);
+$("hang").onclick = () => { nemitva = !nemitva; localStorage.setItem("tuningNemitva", nemitva ? "1" : "0");
+  $("hang").textContent = nemitva ? "🔇" : "🔊"; if (nemitva && aktualis) { aktualis.pause(); szajAll(); } };
+$("hang").textContent = nemitva ? "🔇" : "🔊";
+
+const SZINKERDES = { hair:"szaki_milyen_szinure_fessuk_a_hajat", eye:"szaki_milyen_szinu_legyen_a_szeme",
+                     face:"szaki_milyen_szinu_legyen", bottom:"szaki_milyen_szinu_legyen" };
+const elhangzott = {};
+function egyszerMond(kulcs, hang, szoveg) { if (elhangzott[kulcs]) return; elhangzott[kulcs] = 1; mond(hang, szoveg); }
+const SZAKI_DUMA = [
+  ["szaki_melyik_haj", "Na, melyik legyen? Válassz a tábláról!"],
+  ["szaki_milyen_szinu_legyen", "Milyen színű legyen? Lent a táblán választhatsz!"],
+  ["szaki_narrator_start", "Én vagyok a szaki! Itt bármit felszerelünk a Traffodra."],
+];
+let dumaIndex = 0;
+$("szaki").onclick = () => { const [h, s] = SZAKI_DUMA[dumaIndex++ % SZAKI_DUMA.length]; mond(h, s); };
+
+// ---- szerver API ----
+async function api(muvelet, adat) {
+  const r = await fetch("/tuning/api/" + muvelet, {method:"POST", body: JSON.stringify(adat || {})});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "hiba");
+  return j;
+}
+function uzen(t) { const u = $("uzenet"); u.textContent = t; u.classList.add("lat");
+  clearTimeout(uzen.t); uzen.t = setTimeout(() => u.classList.remove("lat"), 2200); }
+function traffId() { return $("traffValaszto").value || undefined; }
+
+async function betolt() {
+  allapot = await api("state", {car: traffId()});
+  const v = $("traffValaszto"); const elozo = v.value; v.innerHTML = "";
+  allapot.cars.forEach(c => { const o = document.createElement("option"); o.value = c.id;
+    o.textContent = c.name + (c.regmark ? " (" + c.regmark + ")" : ""); v.appendChild(o); });
+  v.value = allapot.car ? allapot.car.id : elozo;
+  $("traffTabla").style.display = allapot.cars.length > 1 ? "" : "none";  // csak ha több Traff van
+  rajzol();
+  nezoFrissit();
+}
+
+// ---- a játékos Traffja (tuning/traff_nezo.swf, Ruffle-lel) ----
+let nezo = null, nezoKesz = false;
+window.traffNezoKesz = () => { nezoKesz = true; nezoFrissit(); };
+function nezoFrissit() {
+  if (!allapot || !allapot.car || !allapot.car.game || !nezoKesz || !nezo) return;
+  try { nezo.setCar(Object.assign({}, allapot.car.game)); } catch (e) {}
+}
+function nezoIndit() {
+  if (!window.RufflePlayer || nezo) return;
+  window.RufflePlayer.config = Object.assign(window.RufflePlayer.config || {}, {
+    autoplay: "on", unmuteOverlay: "hidden", splashScreen: false, contextMenu: "off",
+    wmode: "transparent", backgroundColor: null, letterbox: "off", logLevel: "error" });
+  nezo = window.RufflePlayer.newest().createPlayer();
+  $("traffNezo").appendChild(nezo);
+  nezo.load({ url: "traff_nezo.swf", allowScriptAccess: true, base: "/" });
+}
+
+function gombsor() {
+  const gs = $("gombsor"); gs.innerHTML = "";
+  const gomb = (cimke, belso, aktiv, katt, extra) => { const d = document.createElement("div");
+    d.className = "akaszto" + (aktiv ? " aktiv" : "") + (extra ? " " + extra : "");
+    d.innerHTML = `<div class="kor">${belso}</div><div class="felirat">${cimke}</div>`;
+    d.onmouseenter = () => hangHatas("button_basic_rollover");
+    d.onclick = () => { hangHatas("button_basic_click"); katt(); }; gs.appendChild(d); };
+  const valt = h => () => {
+    if (aktivHely !== h) { aktivHely = h; rajzol(); hangHatas("nyikorgas"); }
+    if (h === "hair") egyszerMond("tab_hair", "szaki_melyik_haj", "Melyik legyen a tetején?");
+    if (DEKOR(h)) egyszerMond("tab_dekor", null, "A garázsodat is kicsinosíthatjuk! Ami itt kiválasztasz, az a garázsban lesz.");
+  };
+  Object.keys(TRAFF_HELYEK).forEach(h => gomb(HELYEK[h], `<img src="${beepitettKep(h, 1)}" alt="">`, h === aktivHely, valt(h)));
+  gs.appendChild(Object.assign(document.createElement("div"), {className: "valaszto"}));
+  Object.keys(DEKOR_HELYEK).forEach(h => gomb("Garázs: " + HELYEK[h], `<img src="${beepitettKep(h, 1)}" alt="">`, h === aktivHely, valt(h), "dekor"));
+  gs.appendChild(Object.assign(document.createElement("div"), {className: "valaszto"}));
+  gomb("Saját kép", `<span class="jel">＋</span>`, $("lap").classList.contains("lat") && !szerkesztett, () => lapNyit(null));
+}
+
+function rajzol() {
+  gombsor();
+  $("tablaCim").textContent = CIMEK[aktivHely];
+  const g = $("elemek"); g.innerHTML = "";
+  const most = allapot.car ? allapot.car.slots[aktivHely] : {index:0, color:0};
+  const kartya = (index, html, cls) => { const d = document.createElement("div");
+    d.className = "elem " + (cls || "") + (most.index === index ? " felveve" : "");
+    d.innerHTML = html; d.onclick = () => felvesz(index); return d; };
+  g.appendChild(kartya(0, DEKOR(aktivHely) ? "Alap" : "Nincs", "nincs"));
+  for (let i = 1; i <= allapot.builtin[aktivHely]; i++)
+    g.appendChild(kartya(i, `<span class="sz">${i}</span><img src="${beepitettKep(aktivHely, i)}" alt="">`));
+  allapot.custom.filter(c => c.slot === aktivHely).forEach(c => {
+    const d = kartya(c.id, `<span class="sz">saját</span><span class="torol" title="Törlés">✖</span><img src="${sajatKep(c)}" alt="">
+      <span class="nev">${c.name.replace(/</g,"&lt;")}</span>`, "sajat");
+    d.ondblclick = () => lapNyit(c.id); d.title = "Dupla kattintás: beállítás";
+    d.oncontextmenu = e => { e.preventDefault(); lapNyit(c.id); };
+    d.querySelector(".torol").onclick = e => { e.stopPropagation(); torles(c); };
+    g.appendChild(d); });
+  const sz = $("szinek"); sz.innerHTML = "";
+  sz.style.display = !DEKOR(aktivHely) && aktivHely !== "logo" && most.index > 0 && most.index < 1000 ? "flex" : "none";
+  allapot.colors.forEach((c, i) => { const s = document.createElement("div");
+    s.className = "szin" + (most.color === i ? " aktiv" : ""); s.style.background = c;
+    s.onclick = () => szinez(i); sz.appendChild(s); });
+}
+
+async function felvesz(index) {
+  try { await api("equip", {car: traffId(), slot: aktivHely, index});
+    hangHatas(index ? "kalapacs2" : "nyikorgas");
+    await betolt();
+    if (index >= 1000) lapNyit(index);
+    else if (index > 0 && DEKOR(aktivHely)) buborek("Kész! Ez lesz a garázsodban.", 2200);
+    else if (index > 0 && aktivHely === "logo") buborek("Kész! Ez lesz a Traffod jele.", 2200);
+    else if (index > 0) egyszerMond("szin_" + aktivHely, SZINKERDES[aktivHely], "Felszereltem! Milyen színű legyen? Válassz lent!");
+    else buborek(DEKOR(aktivHely) ? "Visszaraktam az alapot." : "Leszereltem.", 1800);
+  } catch (e) { uzen("Hiba: " + e.message); }
+}
+async function szinez(color) {
+  const most = allapot.car.slots[aktivHely];
+  try { await api("equip", {car: traffId(), slot: aktivHely, index: most.index, color}); hangHatas("spray"); await betolt(); }
+  catch (e) { uzen("Hiba: " + e.message); }
+}
+
+// ---- munkalap: feltöltés / szerkesztő ----
+function lapNyit(id) {
+  $("lap").classList.add("lat");
+  szerkesztett = id != null ? allapot.custom.find(c => c.id === id) : null;
+  $("feltoltoResz").classList.toggle("rejtett", !!szerkesztett);
+  $("szerkeszto").classList.toggle("rejtett", !szerkesztett);
+  if (!szerkesztett) { $("ujHely").value = aktivHely; gombsor(); return; }
+  $("szNev").textContent = szerkesztett.name + " (" + HELYEK[szerkesztett.slot] + ")";
+  $("szNevMezo").value = szerkesztett.name;
+  $("sx").value = szerkesztett.x; $("sy").value = szerkesztett.y; $("ss").value = szerkesztett.scale;
+  $("sr").value = szerkesztett.rot; $("sf").checked = !!szerkesztett.flip;
+  ertekek(); elonezet(); gombsor();
+}
+$("lapBezar").onclick = () => { $("lap").classList.remove("lat"); szerkesztett = null; gombsor(); };
+$("ujFeltoltes").onclick = () => lapNyit(null);
+
+const dataURL = f => new Promise((ok, hiba) => { const r = new FileReader();
+  r.onload = () => ok(r.result); r.onerror = hiba; r.readAsDataURL(f); });
+// JPG vagy állókép GIF -> PNG (a játék így egységesen kezeli)
+async function kepPngbe(f) {
+  const b = await createImageBitmap(f);
+  const c = document.createElement("canvas"); c.width = b.width; c.height = b.height;
+  c.getContext("2d").drawImage(b, 0, 0); b.close();
+  return c.toDataURL("image/png");
+}
+// Animált GIF -> képkocka-lap (PNG) + időzítés. A Flash a GIF-nek csak az első kockáját
+// tudná megjeleníteni, ezért a játék ezt a lapot pörgeti végig.
+async function gifLap(f) {
+  if (!("ImageDecoder" in window)) return null;
+  const dec = new ImageDecoder({data: await f.arrayBuffer(), type: "image/gif"});
+  await dec.tracks.ready;
+  const n = dec.tracks.selectedTrack.frameCount;
+  if (n < 2) { dec.close(); return null; }
+  const lepes = Math.ceil(n / 120), kockak = [];
+  for (let i = 0; i < n; i++) {
+    const img = (await dec.decode({frameIndex: i})).image;
+    let d = Math.round((img.duration || 0) / 1000); if (d <= 10) d = 100;
+    if (i % lepes === 0) kockak.push({img, d});
+    else { kockak[kockak.length - 1].d += d; img.close(); }
+  }
+  dec.close();
+  const w0 = kockak[0].img.displayWidth, h0 = kockak[0].img.displayHeight;
+  const k = Math.min(1, 256 / Math.max(w0, h0));
+  const fw = Math.max(1, Math.round(w0 * k)), fh = Math.max(1, Math.round(h0 * k));
+  const cols = Math.ceil(Math.sqrt(kockak.length)), rows = Math.ceil(kockak.length / cols);
+  const c = document.createElement("canvas"); c.width = cols * fw; c.height = rows * fh;
+  const x = c.getContext("2d");
+  kockak.forEach((q, i) => { x.drawImage(q.img, (i % cols) * fw, Math.floor(i / cols) * fh, fw, fh); q.img.close(); });
+  return {png: c.toDataURL("image/png"),
+          anim: {frames: kockak.length, cols, fw, fh, fd: kockak.map(q => q.d).join(",")}};
+}
+
+$("feltolt").onclick = async () => {
+  const f = $("ujKep").files[0];
+  if (!f) return uzen("Válassz ki egy képet!");
+  if (!["image/png", "image/jpeg", "image/gif"].includes(f.type))
+    return uzen("PNG, JPG vagy GIF képet lehet feltölteni.");
+  try {
+    const slot = $("ujHely").value;
+    const body = {slot, name: $("ujNev").value};
+    if (f.type === "image/png") body.png = await dataURL(f);
+    else if (f.type === "image/gif") {
+      const lap = await gifLap(f).catch(() => null);
+      if (lap) { body.png = lap.png; body.anim = lap.anim; body.gif = await dataURL(f); }
+      else body.png = await kepPngbe(f);
+    } else body.png = await kepPngbe(f);
+    const j = await api("upload", body);
+    $("ujKep").value = ""; $("ujNev").value = "";
+    aktivHely = slot; await betolt(); hangHatas("kalapacs2");
+    buborek(body.anim ? "Ez mozog is! Kattints rá a táblán, és felszerelem." : "Ügyes! Kattints rá a táblán, és felszerelem.", 3500);
+    lapNyit(j.id);
+  } catch (e) { uzen("Hiba: " + e.message); }
+};
+// animált GIF előnézete: a vásznat folyamatosan újrarajzoljuk
+setInterval(() => { if (szerkesztett && szerkesztett.gif) elonezet(); }, 80);
+
+const kepCache = {};
+function kep(src) { if (!kepCache[src]) { const i = new Image(); i.src = src; i.onload = elonezet; kepCache[src] = i; } return kepCache[src]; }
+function ertekek() {
+  $("vx").textContent = $("sx").value + "%"; $("vy").textContent = $("sy").value + "%";
+  $("vs").textContent = (+$("ss").value).toFixed(2) + "×"; $("vr").textContent = $("sr").value + "°";
+}
+["sx","sy","ss","sr","sf"].forEach(id => $(id).addEventListener("input", () => { ertekek(); elonezet(); }));
+function elonezet() {
+  if (!szerkesztett) return;
+  const cv = $("elonezet"), ctx = cv.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (szerkesztett.slot === "logo") {
+    // a jel a Traff oldalán ferdén áll (a játékban a LOGO elem így van elhelyezve): az előnézet is így mutatja
+    const mx = cv.width / 2, my = cv.height / 2;
+    ctx.setTransform(0.75, -0.274, 0, 1, mx - 0.75 * mx, my + 0.274 * mx - my);
+  }
+  const ref = kep(beepitettKep(szerkesztett.slot, 1));
+  const sajat = kep(sajatKep(szerkesztett));
+  if (!ref.complete || !ref.naturalWidth) return;
+  let W = 90, k = W / ref.naturalWidth, H = ref.naturalHeight * k;
+  if (H > 120) { H = 120; k = H / ref.naturalHeight; W = ref.naturalWidth * k; }
+  const cx = cv.width / 2, cy = cv.height / 2;
+  ctx.globalAlpha = 0.3; ctx.drawImage(ref, cx - W / 2, cy - H / 2, W, H); ctx.globalAlpha = 1;
+  if (!sajat.complete || !sajat.naturalWidth) return;
+  const s = +$("ss").value, sw = sajat.naturalWidth, sh = sajat.naturalHeight;
+  let w, h;
+  if (!DEKOR(szerkesztett.slot)) { w = W * s; h = sh * (w / sw); }         // Traff: a hely szélességéhez
+  else if (KITOLT(szerkesztett.slot)) { w = W * s; h = H * s; }           // tapéta, szőnyeg: kitölti
+  else { const f = Math.min(W / sw, H / sh) * s; w = sw * f; h = sh * f; } // többi dísz: belefér
+  ctx.save();
+  ctx.translate(cx + (+$("sx").value) * W / 100, cy + (+$("sy").value) * W / 100);
+  ctx.rotate((+$("sr").value) * Math.PI / 180);
+  if ($("sf").checked) ctx.scale(-1, 1);
+  ctx.drawImage(sajat, -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+$("szMent").onclick = async () => {
+  try { await api("update", {id: szerkesztett.id, name: $("szNevMezo").value, x: +$("sx").value,
+          y: +$("sy").value, scale: +$("ss").value, rot: +$("sr").value, flip: $("sf").checked });
+    const id = szerkesztett.id; await betolt(); lapNyit(id); hangHatas("kalapacs2"); uzen("Elmentve! ✔");
+  } catch (e) { uzen("Hiba: " + e.message); }
+};
+async function torles(c) {
+  if (!confirm("Biztosan törlöd: " + c.name + "?")) return;
+  try { await api("delete", {id: c.id});
+    if (szerkesztett && szerkesztett.id === c.id) { szerkesztett = null; $("lap").classList.remove("lat"); }
+    await betolt(); hangHatas("nyikorgas"); uzen("Törölve.");
+  } catch (e) { uzen("Hiba: " + e.message); }
+}
+$("szTorol").onclick = () => torles(szerkesztett);
+
+$("traffValaszto").onchange = betolt;
+// ---- felesleges Traff törlése (a szerver a mentésben „torolt_traffok” alá teszi, nem végleges) ----
+$("traffTorol").onclick = async () => {
+  const v = $("traffValaszto"); const o = v.options[v.selectedIndex]; if (!o) return;
+  if (!confirm("Biztosan törlöd ezt a Traffot: " + o.textContent + "?")) return;
+  try { await api("delete_car", {id: v.value}); v.value = "";
+    await betolt(); hangHatas("nyikorgas"); uzen("Traff törölve.");
+  } catch (e) { uzen("Hiba: " + e.message); }
+};
+
+// ---- kilépés: dest = "garage" (pipa) vagy "map" (vissza nyíl) ----
+function kilepes(dest) {
+  if (aktualis) { aktualis.pause(); aktualis = null; } szajAll();
+  if (window.parent && window.parent !== window && window.parent.traffTuningClose) window.parent.traffTuningClose(dest);
+  else uzen("Kész! Menj vissza a játékba.");
+}
+$("vissza").onclick = () => { hangHatas("button_basic_click"); kilepes("map"); };
+$("vissza").onmouseenter = () => hangHatas("button_basic_rollover");
+
+// ---- kész: a szaki elköszön, utána irány a garázs ----
+let kilep = false;
+$("kesz").onclick = () => {
+  if (kilep) return; kilep = true; hangHatas("button_basic_click");
+  let megvolt = false;
+  const tovabb = () => { if (megvolt) return; megvolt = true; kilep = false;
+    if (aktualis) { aktualis.pause(); aktualis = null; } szajAll();
+    kilepes("garage"); };
+  mond("szaki_narrator_end", "Kész is! Gurulj vele a garázsba, hadd lássák!", tovabb);
+  setTimeout(tovabb, 7000);
+};
+
+// ---- indulás ----
+nezoIndit();
+betolt().then(() => {
+  hangHatas("trafftuning");
+  setTimeout(() => mond("szaki_narrator_start", "Szia! Üdv a Tuning műhelyben! Válassz fent, mit szereljünk fel a Traffodra!"), 600);
+}).catch(e => uzen("Hiba: " + e.message));
+</script>
+</body>
+</html>

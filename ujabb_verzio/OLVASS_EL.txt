@@ -1,0 +1,39 @@
+ujabb_verzio – a traff.hu újabb (2013 utáni) változatának fájljai, az újabb változathoz ("new" parancs)
+================================================================================
+
+Ha ezt a mappát valaki kitörli, a játék pontosan úgy megy, mint ezek előtt (régi, 2013-as játék).
+Alapból a régi mód van bekapcsolva (a szerver melletti beallitas.json: "mod": "regi").
+
+Bekapcsolás a "Traff szerver" ablakában (beírás, majd Enter; a játék magától újraindul):
+   new       – az újabb változat: nyitóképernyő (Regisztráció / Belépés zöld táblák), új betöltőképernyő
+               (szétfoszló animációval), keretezés (rajzolt háttér + tévé), 2019-es térkép, arany láda
+               és Traff-követség jelvény a garázsban
+   old       – vissza a régi, 2013-as játékhoz
+   xmas      – mindig a karácsonyi (havas, 2013-as) nyitóképernyő és háttér
+   noxmas    – mindig a normál (2016-os, tavaszi) nyitóképernyő és háttér
+   autoxmas  – dátum szerint: december 1. – január 6. karácsonyi, máskor normál (ez az alap)
+   help      – az összes parancs listája
+
+Mi honnan van
+-------------
+EREDETI fájlok (a Wayback Machine-ről, web.archive.org, traff.hu):
+   modules/...                    hangok, képek, runtimeSharedAssets (betöltőképernyő, csillag-effekt)
+   keret/background_*.jpg, tv.png a keretező oldal háttérképei és tévéje
+
+EREDETI, DE ÁTALAKÍTOTT fájlok (hogy a 2013-as keretben fussanak):
+   map.swf     – a 2019-es térkép. Látogatott Traffokra (pl. Dolly) kattintva emlékként a hangjuk szól,
+               és ablakban kiírja, hogy „… sajnos nincs otthon.”
+   intro.swf   – az újabb nyitóképernyő (a játék könyvtárában lévő intro.swf-ből)
+
+NEM EREDETI, SAJÁT KÉSZÍTÉSŰ fájlok (az eredetijük hiányzik, lásd HIANYZO_FAJLOK.txt 6. pont):
+   garazs/lada.png     – az arany láda: egy játékvideó képkockájából kivágva, a ráírt szám kitörölve
+                         (a Traffint-számot a játék írja rá)
+   garazs/jelveny.png  – a Traff-követség jelvénye: egy játékvideó képkockájából kivágva
+   keret.js            – a keretező oldal saját utánzata
+
+Beállítás:
+   a szerver (traff_server.py) melletti beallitas.json – a konzolparancsok írják
+   ("mod": uj/regi, "xmas": auto/be/ki, "vip", "dev")
+
+Nincs benne (szándékosan): a térkép-gomb fölé vitt egérre nyíló menü, a keretező oldal reklámsávja és a tévé videója,
+az újabb garázs belseje és tapétaválasztója (ezekből csak a láda és a jelvény került be).

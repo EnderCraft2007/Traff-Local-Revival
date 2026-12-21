@@ -1,0 +1,31 @@
+# Lokális mentések és személyes adatok
+traff_save.json
+traff_save.json*
+Saves/
+traff_kepek/
+
+# Felhasználó által feltöltött képek
+custom_kozmetikumok/**/*.png
+custom_kozmetikumok/**/*.jpg
+custom_kozmetikumok/**/*.jpeg
+custom_kozmetikumok/**/*.gif
+custom_kozmetikumok/**/*.torolt
+
+# Helyi biztonsági mentések és duplikált böngésző-verziók
+_backup*/
+BETA/
+BRANCH_2019_terkep/
+wayback_2016_2019/
+Traff_megosztasra.zip
+
+# Rendszer- és fejlesztői fájlok
+.claude/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Helyi indító/programállapot
+beallitas.json

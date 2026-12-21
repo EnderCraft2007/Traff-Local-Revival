@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Traff local</title>
+  <script>
+    function setTitle(t) { document.title = t || "Traff local"; }
+    function sendToJavaScript() { console.log("sendToJavaScript", arguments); }
+    function trace() { console.log("flash trace", arguments); }
+    function LoadBanner() {}
+  </script>
+  <script src="tuning/overlay.js"></script>
+</head>
+<body>
+  <script>
+    // index.html               -> az utoljára használt Traffal indul (rendszám-képernyő)
+    // index.html?userid=694803 -> ezzel a Traffal indul
+    // index.html?userid=uj     -> új Traff létrehozása (bármilyen új rendszámmal)
+    // index.html?userid=0      -> régi viselkedés (demó Traff, garázs)
+    var m = /[?&]userid=([^&]+)/.exec(location.search);
+    var flashvars = "userid=" + (m ? encodeURIComponent(decodeURIComponent(m[1])) : "auto");
+    document.write(
+      '<object id="traffgame" width="980" height="560" data="main.swf" type="application/x-shockwave-flash">' +
+      '<param name="movie" value="main.swf">' +
+      '<param name="allowScriptAccess" value="always">' +
+      '<param name="allowNetworking" value="all">' +
+      '<param name="wmode" value="opaque">' +
+      '<param name="flashvars" value="' + flashvars + '">' +
+      '</object>');
+  </script>
+</body>
+</html>

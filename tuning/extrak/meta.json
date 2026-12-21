@@ -1,0 +1,58 @@
+{
+ "hair": {
+  "count": 18,
+  "canvas": [
+   942,
+   668
+  ],
+  "alpha_min": 0,
+  "ref_box": [
+   254,
+   174,
+   775,
+   560
+  ]
+ },
+ "face": {
+  "count": 7,
+  "canvas": [
+   155,
+   148
+  ],
+  "alpha_min": 0,
+  "ref_box": [
+   32,
+   83,
+   126,
+   134
+  ]
+ },
+ "eye": {
+  "count": 7,
+  "canvas": [
+   252,
+   134
+  ],
+  "alpha_min": 0,
+  "ref_box": [
+   15,
+   25,
+   241,
+   94
+  ]
+ },
+ "bottom": {
+  "count": 5,
+  "canvas": [
+   60,
+   65
+  ],
+  "alpha_min": 0,
+  "ref_box": [
+   4,
+   22,
+   54,
+   61
+  ]
+ }
+}

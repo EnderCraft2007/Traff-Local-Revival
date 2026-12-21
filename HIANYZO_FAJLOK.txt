@@ -1,0 +1,1510 @@
+﻿HIÁNYZÓ FÁJLOK – TELJES LISTA (Traff, 2013-as változat)
+
+Gépi lista: a játék eredeti beállításfájlja (swf/hu/config.txt.eredeti) alapján készült.
+
+Ha régi gépen ezek közül bármelyik előkerül, az hasznos. A fájlnév a lényeg.
+
+
+
+1) HIÁNYZÓ KÉPERNYŐK / MODULOK  (helyük: swf/hu/module/)
+
+   login.swf                    (login)
+
+   registration.swf             (registration)
+
+   registration_mail.swf        (registration_mail)
+
+   message.swf                  (message)
+
+   adatkezeles.swf              (adatkezeles)
+
+   impresszum.swf               (impresszum)
+
+   emailreminder.swf            (emailreminder)
+
+   help.swf                     (help)
+
+   pimp.swf                     (pimp)
+
+   photostudio.swf              (photostudio)
+
+   stopit.swf                   (advert)
+
+   gift_membership.swf          (gift_membership)
+
+
+
+2) MINIJÁTÉKOK  (helyük: swf/hu/module/)  – a játék fájlja / ikonja / kupája
+
+   001 memory                 hiányzik: memory.swf
+
+   002 puzzle2                hiányzik: puzzle2.swf, puzzle2_cup.swf
+
+   003 recognize              hiányzik: recognize.swf
+
+   004 find_diff              hiányzik: find_diff.swf
+
+   005 connect_points         hiányzik: connect_points.swf
+
+   007 priority               hiányzik: priority.swf
+
+   009 lamp                   hiányzik: lamp.swf
+
+   011 snakeroad              hiányzik: snakeroad.swf
+
+   012 drivecollect           hiányzik: drivecollect.swf
+
+   013 traff_pong             hiányzik: traff_pong.swf
+
+   014 letters                hiányzik: letters.swf
+
+   015 wash                   hiányzik: wash_cup.swf
+
+   016 colorbook              hiányzik: colorbook.swf, colorbook_cup.swf
+
+   017 kviz                   hiányzik: kviz.swf, kviz_cup.swf
+
+   018 recognize_table        hiányzik: recognize_table.swf
+
+   019 calculate              hiányzik: calculate.swf, calculate_cup.swf
+
+   021 deka                   hiányzik: deka.swf
+
+   023 lambos_escape          hiányzik: lambos_escape.swf
+
+   024 labyrinth              hiányzik: labyrinth.swf
+
+   025 letter_harvest         hiányzik: letter_harvest.swf, letter_harvest_cup.swf
+
+   026 traff_designer         hiányzik: traff_designer.swf, traff_designer_cup.swf
+
+   027 photo_sorting          hiányzik: photo_sorting.swf, photo_sorting_icon.swf, photo_sorting_cup.swf
+
+   030 drive_collect_words    hiányzik: drive_collect_words.swf
+
+   031 where_do_you_go        hiányzik: where_do_you_go.swf, where_do_you_go_icon.swf, where_do_you_go_cup.swf
+
+   032 traffic                hiányzik: traffic.swf, traffic_icon.swf, traffic_cup.swf
+
+   (Megjegyzés: a _cup.swf nem minden játéknak volt, a fő fájl a fontos.)
+
+
+
+3) MESEKÖNYVEK OLDALAI  (helyük: swf/hu/module/stories/<könyv>/)
+
+   book_s1_02   zsiga_traff_parkba_koltozik          hiányzó oldalak: 00.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf,12.swf,13.swf,14.swf,15.swf,16.swf
+
+   book_s1_04   mimi_es_a_kozlekedesi_lampa          hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf
+
+   book_s1_05   lambo_es_a_stoptabla                 hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,10.swf,11.swf,12.swf,13.swf,15.swf,16-17.swf,18.swf
+
+   book_s1_01   traff_city_bemutatasa                hiányzó oldalak: 01.swf
+
+   book_s1_06   tavaszunnep_traffparkban             hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf,12.swf,13.swf
+
+   book_s1_07   frici_es_a_kigyout                   hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf
+
+   book_s1_08   a_verseny                            hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf,12.swf,13.swf
+
+   book_s1_09   picurka_es_a_korforgalom             hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf
+
+   book_s1_10   itt_a_tel                            hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf
+
+   book_s1_11   az_uj_kurt                           hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf,12.swf
+
+   book_s1_12   tuz_a_szervizben                     hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf,12.swf,13.swf,14.swf
+
+   book_s1_13   dinok_traff_parkban                  hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf,12.swf
+
+   book_s3_01   frici_szulinapja                     hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf
+
+   book_s3_02   dolly_es_a_vonat                     hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf
+
+   book_s3_04   a_kirandulas                         hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf
+
+   book_s3_05   a_kulfoldi_vendeg                    hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf,11.swf
+
+   book_s3_06   alex_elutazik                        hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf
+
+   book_s4_02   mirabella                            hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf
+
+   book_s4_03   picurka_vilagga                      hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf
+
+   book_s4_05   bendy_es_a_szabalyok                 hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf
+
+   book_s4_06   a_karacsonyi_kivansag                hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf,08.swf,09.swf,10.swf
+
+   book_s5_01   mimi_es_a_szemuveg                   hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf,07.swf
+
+   book_s5_02   kamelia_hercegno                     hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf
+
+   book_s5_03   kaland_az_urben                      hiányzó oldalak: 00.swf,01.swf,02.swf,03.swf,04.swf,05.swf,06.swf
+
+   Megvan (teljes): book_s1_03 (bendy_es_a_sar), book_s3_03 (rejtely_traff_parkban), book_s4_01 (alex_megerkezik), book_s4_04 (tornado)
+
+   A swf/hu/module-ban maradt még pár elszórt oldal (pl. 00[1].swf), ismeretlen könyvből.
+
+
+
+4) HANGOK  (helyük: swf/hu/sound/)
+
+   649 hangfájl hiányzik:
+   (2026-12-08: 9 hang a Wayback Machine-ről pótolva: paing.mp3, alex.mp3, bendy.mp3, dolly.mp3, frici.mp3, lambo.mp3, mimi.mp3, nelly.mp3, zsiga.mp3)
+
+   100.mp3
+
+   61.mp3
+
+   62.mp3
+
+   63.mp3
+
+   64.mp3
+
+   65.mp3
+
+   66.mp3
+
+   67.mp3
+
+   68.mp3
+
+   69.mp3
+
+   70.mp3
+
+   71.mp3
+
+   72.mp3
+
+   73.mp3
+
+   74.mp3
+
+   75.mp3
+
+   76.mp3
+
+   77.mp3
+
+   78.mp3
+
+   79.mp3
+
+   80.mp3
+
+   81.mp3
+
+   82.mp3
+
+   83.mp3
+
+   84.mp3
+
+   85.mp3
+
+   86.mp3
+
+   87.mp3
+
+   88.mp3
+
+   89.mp3
+
+   90.mp3
+
+   91.mp3
+
+   92.mp3
+
+   93.mp3
+
+   94.mp3
+
+   95.mp3
+
+   96.mp3
+
+   97.mp3
+
+   98.mp3
+
+   99.mp3
+
+   a_fotostudioba.mp3
+
+   a_pirosnal_mindig_meg_kell_allni.mp3
+
+   a_tuning_garazsba.mp3
+
+   a_varakozohely_mozgaskorlatozottak_reszere_van_fenntartva.mp3
+
+   adatkezeles.mp3
+
+   adni.mp3
+
+   ajaj_durrdefekt.mp3
+
+   akadalypalya.mp3
+
+   akku.mp3
+
+   akna.mp3
+
+   alagut.mp3
+
+   alagut_vege.mp3
+
+   albinofeher.mp3
+
+
+   alkalmilag.mp3
+
+   alkot.mp3
+
+   alma.mp3
+
+   almafa.mp3
+
+   almapuding.mp3
+
+   almatorta.mp3
+
+   almazold.mp3
+
+   ananaszsarga.mp3
+
+   apostol.mp3
+
+   artista.mp3
+
+   autobusszal_behajtani_tilos.mp3
+
+   az_van_hatra_hogy_forgalomba_helyezzuk_teljes.mp3
+
+   babona.mp3
+
+   bagolyszurke.mp3
+
+   balkezes.mp3
+
+   ballada.mp3
+
+   balra.mp3
+
+   barackviragszin.mp3
+
+   barnamedve.mp3
+
+   barsonybarna.mp3
+
+   barsonyosbordo.mp3
+
+   behajtani_tilos.mp3
+
+   beleolvas.mp3
+
+
+   bendy_huha.mp3
+
+   bendy_hurra.mp3
+
+   benzin.mp3
+
+   beton.mp3
+
+   betuosszekoto.mp3
+
+   betuszuret_szabaly.mp3
+
+   bevasarlokozpont.mp3
+
+   birsalmafa.mp3
+
+   blowing_bubbles.mp3
+
+   boci.mp3
+
+   bogarfekete.mp3
+
+   bojtos.mp3
+
+   boka.mp3
+
+   bolyhosrozsaszin.mp3
+
+   bombexplosion.mp3
+
+   burkolat.mp3
+
+   camera.mp3
+
+   car_drop.mp3
+
+   cartoon_horn_short.mp3
+
+   ceruzarajz.mp3
+
+   cica.mp3
+
+   cimbalom.mp3
+
+   citera.mp3
+
+   connect_points_szabaly.mp3
+
+   csak_a_zold_lampanal_indulhatsz.mp3
+
+   csiga.mp3
+
+   csinalok_egy_sajat_traffot.mp3
+
+   csokibarna.mp3
+
+   csuszos_ut.mp3
+
+   cukorka.mp3
+
+   cumi.mp3
+
+   dallamos.mp3
+
+   dallamosan.mp3
+
+   diamond_fx.mp3
+
+   diobarna.mp3
+
+   dobni.mp3
+
+   dobol.mp3
+
+   dolgozat.mp3
+
+
+   dolly_ajjaj.mp3
+
+   dolly_nevet.mp3
+
+   dombos.mp3
+
+   drink.mp3
+
+   drivecollect_gratula.mp3
+
+   drivecollect_hiba1.mp3
+
+   drivecollect_hiba2.mp3
+
+   drivecollect_szabaly.mp3
+
+   dudalni_tilos.mp3
+
+   durrantsd_ki_az_osszes_buborekot_a_labdaval.mp3
+
+   durrdefekt.mp3
+
+   ebihal.mp3
+
+   egres.mp3
+
+   egyeb_veszely.mp3
+
+   egyenrangu_utkeresztezodes.mp3
+
+   egyiranyu_forgalmi_ut.mp3
+
+   egyszarvurozsaszin.mp3
+
+   ejfekete.mp3
+
+   elem.mp3
+
+   elfelejt.mp3
+
+   elfogad.mp3
+
+   elfoglalt.mp3
+
+   elmondani.mp3
+
+   eloszor_epitsunk_neked_sajat_traffot.mp3
+
+   elozesi_tilalom_vege.mp3
+
+   elozni_tilos.mp3
+
+   elsobbsegadas_akkor_indulhatsz.mp3
+
+   elsobbsegadas_ha_keresztiranyban.mp3
+
+   elsobbsegadas_ha_nincs_keresztiranyu.mp3
+
+   elsobbsegadas_kotelezo_tabla.mp3
+
+   elsobbsegadas_szabaly_1.mp3
+
+   elsobbsegadas_szabaly_2.mp3
+
+   elutazik.mp3
+
+   elviharzik.mp3
+
+   ember.mp3
+
+   emlekszel_milyen_volt_a_traffod.mp3
+
+   eperszin.mp3
+
+   epitsunk_egy_traffot.mp3
+
+   erdei.mp3
+
+   eredeti.mp3
+
+   este.mp3
+
+   evez.mp3
+
+   ez_a_te_traffod_ha_igen_csak_kattints_ra.mp3
+
+   ez_a_valasz_most_nem_sikerult.mp3
+
+   ez_az_nagyon_szep_lett_a_traffod.mp3
+
+   ezaz_csaj.mp3
+
+   ezen_a_palyan_a_megfelelo_sorrendben.mp3
+
+   ezen_a_palyan_a_megfelelo_sorrendben_abrakat.mp3
+
+   ezen_a_palyan_barmilyen_sorrendben.mp3
+
+   ezen_a_palyan_barmilyen_sorrendben_az_abrakat.mp3
+
+   ezermester.mp3
+
+   ezustszurke.mp3
+
+   facebook.mp3
+
+   fagylaltrozsaszin.mp3
+
+   farkasalma.mp3
+
+   felforral.mp3
+
+   felolvas.mp3
+
+   fenyesrozsaszin.mp3
+
+   fenykepvalogato_szabaly.mp3
+
+   ff_e_1_ezt_a_targyat_csak_traffkovetek_vehetik_meg.mp3
+
+   ff_e_2_ezt_a_targyat_csak_traffkovetek_vehetik_meg.mp3
+
+   ff_e_3_ezt_a_targyat_csak_traffkovetek_vehetik_meg.mp3
+
+   ff_e_4_ezt_a_targyat_csak_traffkovetek_vehetik_meg.mp3
+
+   fiatal.mp3
+
+   filctoll.mp3
+
+   fizikus.mp3
+
+   focizni.mp3
+
+   fogalmaz.mp3
+
+   fogd_meg_az_egerrel_a_kirako_darabjait.mp3
+
+   fogorvos.mp3
+
+   folt.mp3
+
+   foltos.mp3
+
+   forgalomiranyito_szabaly.mp3
+
+   foutvonal.mp3
+
+   foutvonal_vege.mp3
+
+
+   frici_nevet.mp3
+
+   friss.mp3
+
+   furfangos.mp3
+
+   fustszin.mp3
+
+   gerinces.mp3
+
+   gondolni.mp3
+
+   gratulalok_latom_jol_ismered_traff_park_lakoit.mp3
+
+   gratulalok_szereztel_egy_traffintot.mp3
+
+   gumi.mp3
+
+   gumimatrac.mp3
+
+   gyalog_es_kerekparut.mp3
+
+   gyalog_es_kerekparut_vege.mp3
+
+   gyalogos_ovezet.mp3
+
+   gyalogos_ovezet_vege.mp3
+
+   gyujtsd_ossze_a_k_szoban_talalhato_betuket.mp3
+
+   gyujtsd_ossze_a_k_szohoz_kapcsolodo_abrakat.mp3
+
+   ha_elfelejtetted_hogy_milyen_volt.mp3
+
+   habos.mp3
+
+   hajfonat.mp3
+
+   hajlakk.mp3
+
+   hajra.mp3
+
+   halványsárga.mp3
+
+   hamvasszurke.mp3
+
+   hanglemez.mp3
+
+   hany_allat_talahato_a_kepen.mp3
+
+   hany_gyumolcs_talahato_a_kepen.mp3
+
+   hany_traffot_latsz_a_kepen.mp3
+
+   harcias.mp3
+
+   harmatos.mp3
+
+   helikopter.mp3
+
+   hentes.mp3
+
+   hohoo_probald_ujra.mp3
+
+   holnap.mp3
+
+   homokbucka.mp3
+
+   homokozik.mp3
+
+   hova_megy.mp3
+
+   hurra_hurra.mp3
+
+   huzd_a_kepeket_a_megfelelo_betuk_ala.mp3
+
+   ikrek.mp3
+
+   illemtan.mp3
+
+   impresszum.mp3
+
+   internet.mp3
+
+   iranyitsd_a_traffod_a_labda_utjaba.mp3
+
+   ismerni.mp3
+
+   ital.mp3
+
+   izzovoros.mp3
+
+   jegesmedve.mp3
+
+   jegkek.mp3
+
+   jelenteni.mp3
+
+   jelez.mp3
+
+   kakas.mp3
+
+   kakastoll.mp3
+
+   kaktuszzold.mp3
+
+   kakukk.mp3
+
+   kalap.mp3
+
+   kalapfogas.mp3
+
+   kalapos.mp3
+
+   kalauz.mp3
+
+   kamilla.mp3
+
+   kamillatea.mp3
+
+   kamion.mp3
+
+   kapor.mp3
+
+   kapufa.mp3
+
+   karamella.mp3
+
+   kattintassal_valaszd_ki_az_arnyekhoz_tartozo_traffot.mp3
+
+   kattints_a_kartyakra_es_talad_meg_a_parokat.mp3
+
+   kedd.mp3
+
+   kekeslila.mp3
+
+   kelet.mp3
+
+   kerekes.mp3
+
+   kerekparral_behajtani_tilos.mp3
+
+   keresd_meg_a_kulonbsegeket.mp3
+
+   kertes.mp3
+
+   ki_hova_megy_szabaly.mp3
+
+   ki_kiserte_el_mimit_a_nagymamajahoz_traffcitybe.mp3
+
+   ki_lathato_az_abran.mp3
+
+   ki_talata_meg_bendyt_amikor_eltevedt_a_sotetben.mp3
+
+   kifli.mp3
+
+   kigyout_szabaly.mp3
+
+   kinek_okozott_picurka_serulest_a_korforgalomban.mp3
+
+   kis_turelmet_a_postasok_dolgoznak.mp3
+
+   kismalac.mp3
+
+   kit_ijesztett_meg_bendy_az_uj_kurtjevel.mp3
+
+   kivel_talakozott_szembe_zsiga_a_kigyo_uton.mp3
+
+   kivel_utkozott_ossze_majdnem_lambo_amikor_nem_allt_meg_a_stoptablanal.mp3
+
+   kivel_versenyzett_lambo_es_frici_a_versenypalyan.mp3
+
+   kodosszurke.mp3
+
+   kofa.mp3
+
+   korallvoros.mp3
+
+   korforgalom.mp3
+
+   korhaz.mp3
+
+   korlatozott_sebessegu_ovezet.mp3
+
+   korlatozott_sebessegu_ovezet_vege.mp3
+
+   korus_hahaha.mp3
+
+   krumpliorr.mp3
+
+   kukorica.mp3
+
+   labirintus_szabaly.mp3
+
+
+   lambo_ajjaj.mp3
+
+   lambo_hurra.mp3
+
+   lambo_kinevet.mp3
+
+   lambo_nevet.mp3
+
+   lambo_nevet2.mp3
+
+   lambo_szokese_szabaly.mp3
+
+   lambos_escape_ajaj.mp3
+
+   lambos_escape_bg_music.mp3
+
+   lambos_escape_dinosaur1.mp3
+
+   lambos_escape_greenlamp_fx.mp3
+
+   lambos_escape_hurra.mp3
+
+   lambos_escape_melt.mp3
+
+   lambos_escape_rollover1.mp3
+
+   lambos_escape_rollover2.mp3
+
+   lambos_escape_rollover3.mp3
+
+   lambos_escape_rollover4.mp3
+
+   lambos_escape_rollover5.mp3
+
+   lambos_escape_sg_kapu_nyit.mp3
+
+   lambos_escape_sg_kapu_zar.mp3
+
+   lambos_escape_sg_kapuba_lep.mp3
+
+   lambos_escape_sg_kapubol_lep.mp3
+
+   lambos_escape_wind.mp3
+
+   lampas_jatek_szabaly.mp3
+
+   lampas_jatek_szabaly_2.mp3
+
+   lampion.mp3
+
+   lassan.mp3
+
+   legkisebb_kovetesi_tavolsag.mp3
+
+   letters_a_alma.mp3
+
+   letters_alma.mp3
+
+   letters_b_banan.mp3
+
+   letters_banan.mp3
+
+   letters_benzinszint.mp3
+
+   letters_c_citom.mp3
+
+   letters_citom.mp3
+
+   letters_d_dinnye.mp3
+
+   letters_dinnye.mp3
+
+   letters_e_eper.mp3
+
+   letters_eper.mp3
+
+   letters_f_fesu.mp3
+
+   letters_fesu.mp3
+
+   letters_g_gesztenye.mp3
+
+   letters_gesztenye.mp3
+
+   letters_gratulalunk_jol.mp3
+
+   letters_gumis.mp3
+
+   letters_h_hal.mp3
+
+   letters_hal.mp3
+
+   letters_hangulat.mp3
+
+   letters_i_indian.mp3
+
+   letters_igen.mp3
+
+   letters_indian.mp3
+
+   letters_j_jegesmedve.mp3
+
+   letters_jegesmedve.mp3
+
+   letters_k_korte.mp3
+
+   letters_kicsit.mp3
+
+   letters_korte.mp3
+
+   letters_l_lo.mp3
+
+   letters_lo.mp3
+
+   letters_m_majom.mp3
+
+   letters_majom.mp3
+
+   letters_mami.mp3
+
+   letters_n_napocska.mp3
+
+   letters_napocska.mp3
+
+   letters_o_oroszlan.mp3
+
+   letters_oroszlan.mp3
+
+   letters_p_paprika.mp3
+
+   letters_paprika.mp3
+
+   letters_parositsd.mp3
+
+   letters_persze.mp3
+
+   letters_picurka.mp3
+
+   letters_r_repa.mp3
+
+   letters_rajt.mp3
+
+   letters_rendben.mp3
+
+   letters_repa.mp3
+
+   letters_s_sapka.mp3
+
+   letters_sapka.mp3
+
+   letters_szerviz.mp3
+
+   letters_sziasztok.mp3
+
+   letters_szombat.mp3
+
+   letters_szuper.mp3
+
+   letters_t_teve.mp3
+
+   letters_tavasz.mp3
+
+   letters_tehervonat.mp3
+
+   letters_teve.mp3
+
+   letters_traff.mp3
+
+   letters_traffpark.mp3
+
+   letters_tudom.mp3
+
+   letters_u_uborka.mp3
+
+   letters_uborka.mp3
+
+   letters_v_vodor.mp3
+
+   letters_vodor.mp3
+
+   letters_vonat.mp3
+
+   letters_z_zokni.mp3
+
+   letters_zokni.mp3
+
+   leves.mp3
+
+   liba.mp3
+
+   liliom.mp3
+
+   lovagol.mp3
+
+   mail_not_sent_fx.mp3
+
+   mail_sent_fx.mp3
+
+   mama.mp3
+
+   megallni_tilos.mp3
+
+   megbotlik.mp3
+
+   megfordulni_tilos.mp3
+
+   megolajoz.mp3
+
+   megolvad.mp3
+
+   melyik_autot_valasztottad.mp3
+
+   melyik_jelet_valasztottad.mp3
+
+   melyik_traff_hitte_azt_hogy_elfelejtettek_a_szuletesnapjat_a_tobbiek.mp3
+
+   melyik_traff_kapott_ajandekba_egy_kurot_a_nagybacsikajatol.mp3
+
+   melyik_traff_mentette_meg_hugo_bacsit_a_szervizben.mp3
+
+   melyik_traff_nem_allt_meg_a_stoptablanal.mp3
+
+   melyik_traff_nem_esett_at_idoben_a_teli_felkeszitesen.mp3
+
+   melyik_traff_probalt_segiteni_miminek_mikor_becsuszott_az_arokba.mp3
+
+   melyik_traff_szeretne_regesz_lenni.mp3
+
+   melyik_traff_tevedt_el_a_sotetben_amikor_saros_lett_a_lampaja.mp3
+
+   melyik_traffnak_a_peldakepe_lambolini_kapitany.mp3
+
+   melyik_traffnak_gyult_meg_a_baja_a_kozlekedesi_lampaval.mp3
+
+   memoria_jo_fx.mp3
+
+   memoria_nyert_fx.mp3
+
+   memoria_rossz_fx.mp3
+
+   memoria_start_fx.mp3
+
+   menetrend.mp3
+
+   menni.mp3
+
+   meteor.mp3
+
+   milyen_hajat_valasztottal.mp3
+
+   milyen_szinu_legyen_a_szeme.mp3
+
+   milyen_szinu_legyen_a_traffod.mp3
+
+   milyen_szinu_volt_a_haja.mp3
+
+   milyen_szinu_volt_a_kereke.mp3
+
+   milyen_szinu_volt_a_szeme.mp3
+
+   milyen_szinu_volt_a_traffod.mp3
+
+   milyen_szinure_fessuk_a_hajat.mp3
+
+
+   mimi_ajjaj.mp3
+
+   mimi_huha.mp3
+
+   mimi_hurra.mp3
+
+   mimi_nevet.mp3
+
+   mindket_iranybol_behajtani_tilos.mp3
+
+   motorkerekparral_behajtani_tilos.mp3
+
+   mozi.mp3
+
+   mycar_fiu_care_accu_1.mp3
+
+   mycar_fiu_care_accu_2.mp3
+
+   mycar_fiu_care_accu_3.mp3
+
+   mycar_fiu_care_accu_5.mp3
+
+   mycar_fiu_care_accu_6.mp3
+
+   mycar_fiu_care_accu_8.mp3
+
+   mycar_fiu_care_accu_9.mp3
+
+   mycar_fiu_care_fuel_1.mp3
+
+   mycar_fiu_care_fuel_2.mp3
+
+   mycar_fiu_care_fuel_3.mp3
+
+   mycar_fiu_care_fuel_5.mp3
+
+   mycar_fiu_care_fuel_6.mp3
+
+   mycar_fiu_care_fuel_8.mp3
+
+   mycar_fiu_care_fuel_9.mp3
+
+   mycar_fiu_care_happy_1.mp3
+
+   mycar_fiu_care_happy_2.mp3
+
+   mycar_fiu_care_happy_3.mp3
+
+   mycar_fiu_care_happy_5.mp3
+
+   mycar_fiu_care_happy_6.mp3
+
+   mycar_fiu_care_happy_8.mp3
+
+   mycar_fiu_care_wash_1.mp3
+
+   mycar_fiu_care_wash_2.mp3
+
+   mycar_fiu_care_wash_3.mp3
+
+   mycar_fiu_care_wash_5.mp3
+
+   mycar_fiu_care_wash_6.mp3
+
+   mycar_fiu_care_wash_8.mp3
+
+   mycar_fiu_care_wash_9.mp3
+
+   mycar_fiu_care_wheel_1.mp3
+
+   mycar_fiu_care_wheel_2.mp3
+
+   mycar_fiu_care_wheel_3.mp3
+
+   mycar_fiu_care_wheel_5.mp3
+
+   mycar_fiu_care_wheel_6.mp3
+
+   mycar_fiu_care_wheel_8.mp3
+
+   mycar_fiu_care_wheel_9.mp3
+
+   mycar_lany_care_accu_1.mp3
+
+   mycar_lany_care_accu_10.mp3
+
+   mycar_lany_care_accu_2.mp3
+
+   mycar_lany_care_accu_3.mp3
+
+   mycar_lany_care_accu_4.mp3
+
+   mycar_lany_care_accu_5.mp3
+
+   mycar_lany_care_accu_6.mp3
+
+   mycar_lany_care_accu_7.mp3
+
+   mycar_lany_care_accu_8.mp3
+
+   mycar_lany_care_accu_9.mp3
+
+   mycar_lany_care_fuel_1.mp3
+
+   mycar_lany_care_fuel_10.mp3
+
+   mycar_lany_care_fuel_2.mp3
+
+   mycar_lany_care_fuel_3.mp3
+
+   mycar_lany_care_fuel_4.mp3
+
+   mycar_lany_care_fuel_5.mp3
+
+   mycar_lany_care_fuel_6.mp3
+
+   mycar_lany_care_fuel_7.mp3
+
+   mycar_lany_care_fuel_8.mp3
+
+   mycar_lany_care_fuel_9.mp3
+
+   mycar_lany_care_happy_1.mp3
+
+   mycar_lany_care_happy_10.mp3
+
+   mycar_lany_care_happy_2.mp3
+
+   mycar_lany_care_happy_3.mp3
+
+   mycar_lany_care_happy_4.mp3
+
+   mycar_lany_care_happy_5.mp3
+
+   mycar_lany_care_happy_6.mp3
+
+   mycar_lany_care_happy_7.mp3
+
+   mycar_lany_care_happy_8.mp3
+
+   mycar_lany_care_happy_9.mp3
+
+   mycar_lany_care_wash_1.mp3
+
+   mycar_lany_care_wash_10.mp3
+
+   mycar_lany_care_wash_2.mp3
+
+   mycar_lany_care_wash_3.mp3
+
+   mycar_lany_care_wash_4.mp3
+
+   mycar_lany_care_wash_5.mp3
+
+   mycar_lany_care_wash_6.mp3
+
+   mycar_lany_care_wash_7.mp3
+
+   mycar_lany_care_wash_8.mp3
+
+   mycar_lany_care_wash_9.mp3
+
+   mycar_lany_care_wheel_1.mp3
+
+   mycar_lany_care_wheel_10.mp3
+
+   mycar_lany_care_wheel_2.mp3
+
+   mycar_lany_care_wheel_3.mp3
+
+   mycar_lany_care_wheel_4.mp3
+
+   mycar_lany_care_wheel_5.mp3
+
+   mycar_lany_care_wheel_6.mp3
+
+   mycar_lany_care_wheel_7.mp3
+
+   mycar_lany_care_wheel_8.mp3
+
+   mycar_lany_care_wheel_9.mp3
+
+   n_e_1_ezt_a_targyat_csak_traffkovetek_vehetik_meg.mp3
+
+   n_e_2_ezt_a_targyat_csak_traffkovetek_vehetik_meg.mp3
+
+   napirend.mp3
+
+   napkorong.mp3
+
+   napolaj.mp3
+
+   napsarga.mp3
+
+   negyszog.mp3
+
+
+   nugatbarna.mp3
+
+   nyitott_kerekparsav.mp3
+
+   nyitott_kerekparsav_vege.mp3
+
+   o_kire_hasonlit.mp3
+
+   olajos.mp3
+
+   olivazold.mp3
+
+   olvas.mp3
+
+   orgonista.mp3
+
+   orrvitorla.mp3
+
+   ot_felismered.mp3
+
+
+   papa.mp3
+
+   parketta.mp3
+
+   parkolo.mp3
+
+   pasztelrozsaszin.mp3
+
+   photostudio_facebook.mp3
+
+   photostudio_gratulalok_a_fotot_elkuldted.mp3
+
+   photostudio_most_pedig_ird_be.mp3
+
+   photostudio_szabaly.mp3
+
+   picurka.mp3
+
+   piknik.mp3
+
+   pillanat.mp3
+
+   pingvin.mp3
+
+   polip.mp3
+
+   propeller.mp3
+
+   puzzle_bg_music.mp3
+
+   puzzle_forgatas.mp3
+
+   puzzle_help_1.mp3
+
+   puzzle_help_2.mp3
+
+   puzzle_keveres.mp3
+
+   puzzle_keveres_forgatas.mp3
+
+   puzzle_lerakas.mp3
+
+   puzzle_magic_wand.mp3
+
+   reggeli.mp3
+
+   repasarga.mp3
+
+   riporter.mp3
+
+   rollerozik.mp3
+
+   rollstone_fx.mp3
+
+   rostos.mp3
+
+   rotate.mp3
+
+   ruhafogas.mp3
+
+   sajnos_ilyen_traff_meg_nem_letezik.mp3
+
+   sakkfigura.mp3
+
+   sakkozik.mp3
+
+   sarga.mp3
+
+   sebessegkorlatozas.mp3
+
+   sebessegkorlatozas_vege.mp3
+
+   sejtelmesszurke.mp3
+
+   siess.mp3
+
+   siet.mp3
+
+   sikeresen.mp3
+
+   sotet.mp3
+
+   stop_tabla.mp3
+
+   strand.mp3
+
+   strucctoll.mp3
+
+   sugo.mp3
+
+   szakibacsi.mp3
+
+   szeretnek_traff_kovet_lenni.mp3
+
+   szerinted_ez_melyik_traff_lehet.mp3
+
+   szerinted_melyik_haj_allna_jol_neki.mp3
+
+   szervusz_kis_gezenguz.mp3
+
+   szinezd_ki_a_kereket_is.mp3
+
+   szinezo_utmutato_egyben.mp3
+
+   szivlakek.mp3
+
+   talp.mp3
+
+   tapsol.mp3
+
+   tapsvihar.mp3
+
+   teglavoros.mp3
+
+   tehergepkocsival_behajtani_tilos.mp3
+
+   tehervonat.mp3
+
+   tejeskanna.mp3
+
+   telihold.mp3
+
+   templom.mp3
+
+   tengerpart.mp3
+
+   tintakek.mp3
+
+   tomeg_boo.mp3
+
+   torlodas.mp3
+
+   torna.mp3
+
+   tornaruha.mp3
+
+   traff_labirintus_game_music.mp3
+
+   traffoci_boo.mp3
+
+   traffoci_goal.mp3
+
+   traffoci_gratulalok_nyertel.mp3
+
+   traffoci_sip.mp3
+
+   traffoci_szabaly_1.mp3
+
+   traffoci_szabaly_2.mp3
+
+   traffoci_szabaly_3.mp3
+
+   traffoci_vuvuzela.mp3
+
+   traffoci_zsiga_nyert.mp3
+
+   traffypapa.mp3
+
+   traktoros.mp3
+
+   turista.mp3
+
+   tuzvoros.mp3
+
+   ugyes_vagy_nagyon_szep_kis_traffot_epitettel.mp3
+
+   ugyes_vagy_szep_kis_traffot_epitettel_teljes.mp3
+
+   ugyes_voltal_2.mp3
+
+   ugyes_voltal_megtalaltad_az_osszes_elterest.mp3
+
+   ugyes_voltal_teljesen_szines.mp3
+
+   unatkozik.mp3
+
+   ut_melletti_kerekparut_vege.mp3
+
+   utas.mp3
+
+   utazik.mp3
+
+   utkeresztezodes_alarendelt_uttal.mp3
+
+   uton_folyo_munkak.mp3
+
+   vadalmafa.mp3
+
+   vadveszely.mp3
+
+   vajon_kit_abrazol_a_kep.mp3
+
+   valassz_egy_traffot.mp3
+
+   valaszd_ki_az_alabbi_tablak_kozul_amelyik_nevet_hallod.mp3
+
+   valaszd_ki_azt_a_kepet_amivel_jatszani_szeretnel.mp3
+
+   valaszd_ki_h_hany_kartyaval_szeretnel_jatszani.mp3
+
+   valaszd_ki_h_hany_traffal_szeretnel_jatszani.mp3
+
+   valaszd_ki_hogy_mekkora_kirakoval.mp3
+
+   varakozni_tilos.mp3
+
+   varr.mp3
+
+   vasgalamb.mp3
+
+   vasuti_atjaro.mp3
+
+   vegul_valassz_ra_egy_jelet.mp3
+
+   vese.mp3
+
+   vigyazz_h_ne_gyujts_be_felesleges_betut.mp3
+
+   vigyazz_hogy_a_labda_ne_essen_le.mp3
+
+   vilagos.mp3
+
+   villamos.mp3
+
+   vitamin.mp3
+
+   vizeseskek.mp3
+
+   vonal.mp3
+
+   zebra.mp3
+
+   zivatar.mp3
+
+   zongora.mp3
+
+   zongorista.mp3
+
+   zsakutca.mp3
+
+
+   zsiga_huha.mp3
+
+   zsiga_hurra.mp3
+
+   zuhog.mp3
+
+
+
+5) EGYÉB
+
+   minimax_980x560pixel.jpg  (login_advert_url)
+
+   easter_bunny.jpg  (login_gift_url)
+
+   assets/tk_package_garage_icon_1.swf
+
+   swf/hu/stopit/  (a belépő képernyő reklámjai)
+
+
+6) NEM EREDETI, ÁLTALUNK KÉSZÍTETT / PÓTOLT FÁJLOK  (az eredetijük TOVÁBBRA IS HIÁNYZIK)
+
+   ujabb_verzio/garazs/lada.png      – az újabb garázs arany ládája. Egy játékvideó képkockájából kivágva, a ráírt
+                                        Traffint-szám kitörölve (a számot a játék írja rá). Nem eredeti fájl.
+                                        Az eredeti: az újabb (2013 utáni) garázs modul ládája – hiányzik.
+
+   ujabb_verzio/garazs/jelveny.png   – a Traff-követség (tagság) arany jelvénye a garázs falán. Egy játékvideó
+                                        képkockájából kivágva, nem eredeti fájl. Az eredeti grafika – hiányzik.
+
+   az újabb (2013 utáni) garázs modul – tapétaválasztóval, jelvénnyel; a Wayback-en nincs meg – hiányzik.
+
+   ujabb_verzio/keret.js             – a traff.hu keretező oldalának saját utánzata (háttér, játék helye, tévé);
+                                        az eredeti oldal (index.php) a Wayback-en megvan, de nem az fut.
+
+   tuning/  és  custom_kozmetikumok/ – saját Tuning műhely a hiányzó pimp.swf helyett (lásd 1. pont).
+
+   swf/hu/module/map.swf             – a térkép általunk módosított példánya (nem eredeti). Többek közt az utak
+                                        alakzatából (shape 29) ki vannak szedve a 0,1–0,4 pixeles cikcakkok, mert
+                                        a Ruffle azokból csipkét rajzolt a körforgalmaknál (Flash Playerben jó volt).
+                                        A tiszta 2013-as eredeti a főmappában: map.swf (md5 733427f3…), érintetlen.
+
+   swf/hu/module/registration_number.swf – a rendszámos belépő modul általunk javított példánya (nem eredeti).
+                                        Eredeti 2013-as hiba: demó módból (fejléc-gombbal belépés nélkül) a
+                                        „Csinálj saját Traffot!” után a belépés megakadt, mert a modul saját
+                                        demóautó-változója sosem kapott értéket (null autó). Most a keret
+                                        demóautóját használja, és null autónál nem akad el. Sikeres belépéskor
+                                        az ugráló Traff már a profilja szerinti kinézettel ugrik (setCar).
+                                        Az eredeti: _backup_2026-12-08_demo_regisztracio_elott/swf_hu_module/
+                                        registration_number.swf (md5 86485fe6…).
+
+   dat/lang.json (és lang.json)      – a névválasztó listáiból kivéve a duplikátumok: a firstNames első 13 neve
+                                        (Acél … Bajnok) kétszer szerepelt, a maleNames-ben a „Frodó”. Az
+                                        ujabb_verzio/modules/dat/hu/lang.json-ból is a dupla „Frodó”. Az eredetiek:
+                                        _backup_2026-12-08_nevek_torles_elott.
+
+   main.swf                          – (saját keret) új módban a Regisztráció tábla új, üres Traffal nyitja a
+                                        rendszámos képernyőt: új rendszámra új Traff jön létre, meglévővel belép.
