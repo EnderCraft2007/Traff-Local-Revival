@@ -5,7 +5,7 @@ szerver nélkül fut. (A 2014-es változat új funkciókat, meséket és térké
 
 ## Indítás
 
-Dupla kattintás a **`Traff.bat`** fájlra. Ez:
+Dupla kattintás a **`Traff_Ruffle.bat`** fájlra. Ez:
 1. elindítja a helyi szervert egy kis, lekicsinyített ablakban („Traff szerver”), ha még nem fut;
 2. megnyitja a játékot saját ablakban (Chrome, ha nincs, Edge), a **Ruffle** Flash-emulátorral.
 
@@ -25,11 +25,10 @@ Kilépéskor a „Traff szerver” ablakot is zárd be.
 - **Sziréna visszarakva** a régi Traffra (tető-extra 8-as elem).
 - **Rendszámos belépés**: csak létező rendszám fogadható el. Rossz rendszámnál a játék saját
   hangja szól („sajnos ez a rendszám nem jó”), és nem jön létre véletlen klón Traff.
-- **`Traff.bat`**: egy kattintásos indító (szerver + játék ablak). A Ruffle a játék
+- **`Traff_Ruffle.bat`**: egy kattintásos indító (szerver + játék ablak). A Ruffle a játék
   mappájában van (`_ruffle/`), nem kell hozzá internet.
 - **Gyors betöltés Ruffle-ben**: a `main.swf` lassú JSON-feldolgozóját a beépítettre cseréltük
   (kb. 30 mp helyett kb. 6 mp).
-- **`Traff_szerver_inditas.bat`**: csak a szervert indítja (Flash-böngészőhöz).
 
 ### A hiányzó részek kikerülése (`swf/hu/config.txt`, az eredeti: `config.txt.eredeti`)
 - A hiányzó képernyők (súgó, üzenetek, impresszum, adatkezelés stb.) a garázsra mutatnak,
