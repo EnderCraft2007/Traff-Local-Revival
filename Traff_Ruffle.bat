@@ -1,37 +1,34 @@
 @echo off
+setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 cd /d "%~dp0"
-title Traff indító
+title Traff indito
 
-rem ------------------------------------------------------------------
-rem A Traff játék indítása Ruffle-lel:
-rem elindítja a helyi szervert, ha még nem fut, majd megnyitja a játékot.
-rem Ha végeztél, zárd be a kis „Traff szerver” ablakot is.
-rem ------------------------------------------------------------------
-
+rem A Traff jatekot inditja helyi szerveren keresztul.
 set "URL=http://127.0.0.1:8000/ruffle.html"
 
 curl -s -o nul --max-time 2 http://127.0.0.1:8000/tuning/jel/poll
-if %errorlevel%==0 (
-    echo A Traff szerver már fut.
+if !errorlevel! EQU 0 (
+    echo A Traff szerver mar fut.
 ) else (
     echo A Traff szerver indul...
-    start "Traff szerver" /min cmd /k python traff_server.py
+    start "Traff szerver" /min cmd /k "cd /d ""%~dp0"" && python traff_server.py"
 
-    for /l %%i in (1,1,40) do (
-        curl -s -o nul --max-time 1 http://127.0.0.1:8000/tuning/jel/poll && goto :fut
+    for /L %%I in (1,1,40) do (
+        curl -s -o nul --max-time 1 http://127.0.0.1:8000/tuning/jel/poll
+        if !errorlevel! EQU 0 goto :fut
         ping -n 1 -w 500 127.0.0.1 >nul
     )
 
     echo.
-    echo HIBA: a szerver nem indult el. Nézd meg a „Traff szerver” ablakot.
+    echo HIBA: a szerver nem indult el. Nezd meg a "Traff szerver" ablakot.
     pause
     exit /b 1
 )
 
 :fut
 set "PROFIL=%LOCALAPPDATA%\TraffRuffle"
-set "OPCIOK=--app=%URL% --user-data-dir="%PROFIL%" --window-size=1000,620 --autoplay-policy=no-user-gesture-required --no-first-run"
+set "OPCIOK=--app=%URL% --user-data-dir=""%PROFIL%"" --window-size=1000,620 --autoplay-policy=no-user-gesture-required --no-first-run"
 
 set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
 if not exist "%CHROME%" set "CHROME=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
@@ -51,5 +48,6 @@ if exist "%EDGE%" (
 start "" "%URL%"
 
 :vege
-echo A játék megnyílt. Ez az ablak bezárható.
-timeout /t 3 >nul
+echo A jatek megnyilt. Ez az ablak bezarhato.
+ping -n 3 127.0.0.1 >nul
+endlocal
