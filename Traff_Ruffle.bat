@@ -27,7 +27,7 @@ if !errorlevel! EQU 0 (
 )
 
 :fut
-set "PROFIL=%LOCALAPPDATA%\TraffRuffle"
+set "PROFIL=%~dp0TraffRuffleProfile"
 set "OPCIOK=--app=%URL% --user-data-dir=""%PROFIL%"" --window-size=1000,620 --autoplay-policy=no-user-gesture-required --no-first-run"
 
 set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
